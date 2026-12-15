@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Place Order - Enno Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h1>Place Your Order</h1>
+    <p class="tagline">Fast Checkout &amp; Express Delivery</p>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog &amp; Prices</a>
+        <a href="order.html">Place Order</a>
+    </div>
+
+    <hr />
+
+    <form name="frmOrder" onsubmit="return validate(this);">
+        <label for="txtName">Full Name:</label>
+        <input type="text" id="txtName" name="txtName">
+
+        <label for="txtEmail">Email Address:</label>
+        <input type="text" id="txtEmail" name="txtEmail">
+
+        <label for="selItem">Select Item:</label>
+        <select id="selItem" name="selItem">
+            <option value="">Select Item</option>
+            <option value="Classic Blazer">Classic Blazer ($120.00)</option>
+            <option value="Silk Dress">Silk Dress ($145.00)</option>
+            <option value="Slim Chinos">Slim Chinos ($75.00)</option>
+            <option value="Trench Coat">Trench Coat ($180.00)</option>
+            <option value="Leather Handbag">Leather Handbag ($95.00)</option>
+            <option value="Sunglasses">Sunglasses ($55.00)</option>
+            <option value="Linen Shirt">Linen Shirt ($65.00)</option>
+            <option value="Cashmere Scarf">Cashmere Scarf ($70.00)</option>
+        </select>
+
+        <p>Size:</p>
+        <input type="radio" id="radS" name="radSize" value="S">
+        <label for="radS">S</label>
+        <input type="radio" id="radM" name="radSize" value="M">
+        <label for="radM">M</label>
+        <input type="radio" id="radL" name="radSize" value="L">
+        <label for="radL">L</label>
+        <br /><br />
+
+        <input type="checkbox" id="chkGift" name="chkGift" value="Yes">
+        <label for="chkGift">Add complimentary gift wrapping</label>
+        <br /><br />
+
+        <label for="txtNotes">Delivery Address / Notes:</label>
+        <textarea id="txtNotes" name="txtNotes" rows="4" cols="40"></textarea>
+
+        <input type="submit" value="Submit Order">
+        <input type="reset" value="Clear">
+    </form>
+</div>
+
+<script>
+function validate(form) {
+    var name = form.txtName.value;
+    var email = form.txtEmail.value;
+    var emailPattern = /^\w(\.?[\w-])*@\w(\.?[\w-])*\.[a-z]{2,6}(\.[a-z]{2})?$/i;
+
+    if (name.length < 3) {
+        alert("Please enter your name (at least 3 characters).");
+        form.txtName.focus();
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        alert("You did not enter a valid Email.");
+        form.txtEmail.focus();
+        return false;
+    }
+
+    if (form.selItem.selectedIndex == 0) {
+        alert("Please select an Item.");
+        form.selItem.focus();
+        return false;
+    }
+
+    var radioSelected = false;
+    for (var i = 0; i < form.radSize.length; i++) {
+        if (form.radSize[i].checked) {
+            radioSelected = true;
+            break;
+        }
+    }
+    if (!radioSelected) {
+        alert("Please select a Size.");
+        return false;
+    }
+
+    alert("Order placed for " + name + " (" + form.selItem.value + ")!");
+    return true;
+}
+</script>
+
+</body>
+</html>

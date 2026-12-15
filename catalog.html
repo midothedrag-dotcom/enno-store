@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalog &amp; Prices - Enno Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h1>Catalog &amp; Prices</h1>
+    <p class="tagline">Full Season Inventory</p>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog &amp; Prices</a>
+        <a href="order.html">Place Order</a>
+    </div>
+
+    <hr />
+
+    <p>Search for an item:</p>
+    <input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for item names..">
+
+    <button onclick="sortTable()">Sort by Item</button>
+
+    <table id="myTable">
+        <caption>Current Fashion Collection</caption>
+        <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Availability</th>
+        </tr>
+        <tr>
+            <td>Classic Blazer</td>
+            <td>Men</td>
+            <td>$120.00</td>
+            <td>In Stock</td>
+        </tr>
+        <tr>
+            <td>Silk Dress</td>
+            <td>Women</td>
+            <td>$145.00</td>
+            <td>In Stock</td>
+        </tr>
+        <tr>
+            <td>Slim Chinos</td>
+            <td>Men</td>
+            <td>$75.00</td>
+            <td>In Stock</td>
+        </tr>
+        <tr>
+            <td>Trench Coat</td>
+            <td>Women</td>
+            <td>$180.00</td>
+            <td>Limited</td>
+        </tr>
+        <tr>
+            <td>Leather Handbag</td>
+            <td>Accessories</td>
+            <td>$95.00</td>
+            <td>In Stock</td>
+        </tr>
+        <tr>
+            <td>Sunglasses</td>
+            <td>Accessories</td>
+            <td>$55.00</td>
+            <td>In Stock</td>
+        </tr>
+        <tr>
+            <td>Linen Shirt</td>
+            <td>Men</td>
+            <td>$65.00</td>
+            <td>In Stock</td>
+        </tr>
+        <tr>
+            <td>Cashmere Scarf</td>
+            <td>Accessories</td>
+            <td>$70.00</td>
+            <td>Limited</td>
+        </tr>
+    </table>
+</div>
+
+<script>
+function myFunction() {
+    var input, filter, table, tr, td, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    table = document.getElementById("myTable");
+    tr = table.getElementsByTagName("tr");
+
+    for (i = 0; i < tr.length; i++) {
+        td = tr[i].getElementsByTagName("td")[0];
+        if (td) {
+            txtValue = td.textContent || td.innerText;
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+
+function sortTable() {
+    var table, rows, switching, i, x, y, shouldSwitch;
+    table = document.getElementById("myTable");
+    switching = true;
+
+    while (switching) {
+        switching = false;
+        rows = table.rows;
+        for (i = 1; i < (rows.length - 1); i++) {
+            shouldSwitch = false;
+            x = rows[i].getElementsByTagName("TD")[0];
+            y = rows[i + 1].getElementsByTagName("TD")[0];
+            if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                shouldSwitch = true;
+                break;
+            }
+        }
+        if (shouldSwitch) {
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+        }
+    }
+}
+</script>
+
+</body>
+</html>

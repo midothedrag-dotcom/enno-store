@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enno Store - Fashion Boutique</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+    <h1>Enno Store</h1>
+    <p class="tagline">Modern Tailoring &amp; Everyday Luxury</p>
+
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog &amp; Prices</a>
+        <a href="order.html">Place Order</a>
+    </div>
+
+    <div class="hero">
+        <img src="images/hero.jpg" alt="Enno Store Boutique Collection" class="hero-img">
+    </div>
+
+    <div class="banner">
+        <strong>New Season Collection!</strong> Explore our curated outfits, check sizes and prices,
+        and place your order online with free shipping over $100.
+    </div>
+
+    <h2>Filter Collections</h2>
+    <div id="myBtnContainer">
+        <button onclick="filterSelection('all')">Show all</button>
+        <button onclick="filterSelection('men')">Men</button>
+        <button onclick="filterSelection('women')">Women</button>
+        <button onclick="filterSelection('accessories')">Accessories</button>
+    </div>
+
+    <div class="container">
+        <div class="filterDiv men">
+            <img src="images/blazer.jpg" alt="Classic Blazer" class="card-img">
+            <div class="card-body">
+                <h3>Classic Blazer</h3>
+                <p class="card-desc">Tailored charcoal wool two-button fit.</p>
+                <p class="card-price">$120.00</p>
+                <a href="order.html" class="card-link">Order Now</a>
+            </div>
+        </div>
+        <div class="filterDiv women">
+            <img src="images/dress.jpg" alt="Silk Dress" class="card-img">
+            <div class="card-body">
+                <h3>Silk Dress</h3>
+                <p class="card-desc">Long-sleeve burgundy midi silk dress.</p>
+                <p class="card-price">$145.00</p>
+                <a href="order.html" class="card-link">Order Now</a>
+            </div>
+        </div>
+        <div class="filterDiv men">
+            <img src="images/chinos.jpg" alt="Slim Chinos" class="card-img">
+            <div class="card-body">
+                <h3>Slim Chinos</h3>
+                <p class="card-desc">Breathable cotton stretch in warm beige.</p>
+                <p class="card-price">$75.00</p>
+                <a href="order.html" class="card-link">Order Now</a>
+            </div>
+        </div>
+        <div class="filterDiv women">
+            <img src="images/hero.jpg" alt="Trench Coat" class="card-img">
+            <div class="card-body">
+                <h3>Trench Coat</h3>
+                <p class="card-desc">Water-resistant classic belted coat.</p>
+                <p class="card-price">$180.00</p>
+                <a href="order.html" class="card-link">Order Now</a>
+            </div>
+        </div>
+        <div class="filterDiv accessories">
+            <img src="images/handbag.jpg" alt="Leather Handbag" class="card-img">
+            <div class="card-body">
+                <h3>Leather Handbag</h3>
+                <p class="card-desc">Structured genuine leather everyday bag.</p>
+                <p class="card-price">$95.00</p>
+                <a href="order.html" class="card-link">Order Now</a>
+            </div>
+        </div>
+        <div class="filterDiv accessories">
+            <img src="images/sunglasses.jpg" alt="Sunglasses" class="card-img">
+            <div class="card-body">
+                <h3>Sunglasses</h3>
+                <p class="card-desc">UV400 polarized classic tortoise frame.</p>
+                <p class="card-price">$55.00</p>
+                <a href="order.html" class="card-link">Order Now</a>
+            </div>
+        </div>
+    </div>
+
+    <h2>Why Shop With Us</h2>
+    <ul>
+        <li>Premium fabrics sourced from trusted ateliers</li>
+        <li>Free 14-day size exchanges on all orders</li>
+        <li>Express doorstep delivery within 2–3 business days</li>
+    </ul>
+
+    <hr />
+    <p>
+        Need styling help?
+        <span class="tooltip">
+            <a href="mailto:boutique@example.com">Contact Fashion Desk</a>
+            <span class="tooltiptext">Free shipping on orders over $100</span>
+        </span>
+    </p>
+</div>
+
+<script>
+filterSelection("all");
+
+function filterSelection(c) {
+    var x, i;
+    x = document.getElementsByClassName("filterDiv");
+    if (c == "all") c = "";
+    for (i = 0; i < x.length; i++) {
+        w3RemoveClass(x[i], "show");
+        if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+    }
+}
+
+function w3AddClass(element, name) {
+    var i, arr1, arr2;
+    arr1 = element.className.split(" ");
+    arr2 = name.split(" ");
+    for (i = 0; i < arr2.length; i++) {
+        if (arr1.indexOf(arr2[i]) == -1) {
+            element.className += " " + arr2[i];
+        }
+    }
+}
+
+function w3RemoveClass(element, name) {
+    var i, arr1, arr2;
+    arr1 = element.className.split(" ");
+    arr2 = name.split(" ");
+    for (i = 0; i < arr2.length; i++) {
+        while (arr1.indexOf(arr2[i]) > -1) {
+            arr1.splice(arr1.indexOf(arr2[i]), 1);
+        }
+    }
+    element.className = arr1.join(" ");
+}
+</script>
+
+</body>
+</html>
